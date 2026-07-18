@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodVerse Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * { 
+        margin: 0; 
+        padding: 0; 
+        box-sizing: border-box; 
+        font-family: "Poppins", sans-serif; 
+        }
+        body { 
+        height: 100vh; 
+        display: flex; 
+        background: #ffffff; 
+        overflow: hidden; 
+        }
+        .left { 
+        flex: 1.1; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        position: relative; 
+        background: linear-gradient(135deg, #ff2d55 0%, #ff6b9d 100%); overflow: hidden; 
+        }
+        .left::before { 
+        content: ''; 
+        position: absolute; 
+        width: 500px; 
+        height: 500px; 
+        background: rgba(255, 255, 255, 0.1); 
+        border-radius: 50%; 
+        top: -100px; 
+        left: -100px; 
+        }
+        .left img { 
+        width: 75%; 
+        border-radius: 24px; 
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); 
+        animation: float 4s ease-in-out infinite; 
+        position: relative; 
+        z-index: 2; 
+        }
+        @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0); } }
+        .right { 
+        flex: 0.9; 
+        display: flex; 
+        justify-content: center; 
+        align-items: center; 
+        background: #f8f8f8; 
+        padding: 30px 40px; 
+        overflow-y: auto; 
+        }
+       .card { 
+    	width: 460px;             
+    	padding: 35px 32px;        
+    	border-radius: 20px;      
+    	background: #fff;          
+    	border: 1px solid #f0f0f0; 
+    	box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); 
+    	color: #282c3f;            
+		}
+        .logo { 
+        text-align: center; 
+        font-size: 30px; 
+        font-weight: 800; 
+        margin-bottom: 8px; 
+        color: #1a1a1a; 
+        }
+        .logo span { 
+        color: #ff2d55; 
+        }
+        .card h2 { 
+    	text-align: center; 
+    	margin-bottom: 4px;        
+    	font-size: 22px;           
+    	font-weight: 700; 
+    	color: #282c3f; 
+		}
+
+		.subtitle { 
+    	text-align: center; 
+    	color: #686b78; 
+    	font-size: 12px;           
+   		margin-bottom: 14px;       
+		}
+        .card h2 span { 
+        color: #ff2d55; 
+        }
+        
+        .input-box { 
+        margin-bottom: 14px; 
+        }
+        .input-box label { 
+        display: block; 
+        font-size: 13px; 
+        font-weight: 600; 
+        color: #3d4152; 
+        margin-bottom: 6px; 
+        }
+        .input-box input, .input-box select { 
+        width: 100%; 
+        padding: 12px 14px;
+         border-radius: 10px; 
+         border: 1.5px solid #e9e9eb; 
+         background: #fff; 
+         color: #282c3f; 
+         font-size: 14px; 
+         outline: none; 
+         transition: 0.3s; 
+         }
+        .input-box input:focus, .input-box select:focus { 
+        border-color: #ff2d55; 
+        box-shadow: 0 0 0 3px rgba(255, 45, 85, 0.1); 
+        }
+        .input-box select { 
+        color: #93959f; 
+        }
+        .input-box select:valid { 
+        color: #282c3f; 
+        }
+        .btn { 
+        width: 100%; 
+        padding: 13px; 
+        background: #ff2d55; 
+        color: white; 
+        border: none; 
+        border-radius: 10px; 
+        font-weight: 700; 
+        font-size: 15px; 
+        cursor: pointer; 
+        transition: 0.3s; 
+        margin-top: 6px; 
+        box-shadow: 0 8px 20px rgba(255, 45, 85, 0.3); 
+        }
+        .btn:hover { 
+        background: #e02145; 
+        transform: translateY(-2px); 
+        box-shadow: 0 12px 30px rgba(255, 45, 85, 0.4); 
+        }
+        .switch { 
+        text-align: center; 
+        margin-top: 16px; 
+        font-size: 13px; 
+        color: #686b78; 
+        }
+        .switch a { 
+        color: #ff2d55; 
+        text-decoration: none; 
+        font-weight: 600; 
+        }
+        .switch a:hover { 
+        text-decoration: underline; 
+        }
+        @media (max-width: 900px) { 
+        body { flex-direction: column; overflow-y: auto; } .left { height: 30%; flex: none; } .left img { width: 60%; } .right { flex: 1; padding: 30px 20px; } .card { width: 100%; max-width: 320px; padding: 28px 24px; } } /* CHANGED */
+    </style>
+</head>
+<body>
+    <div class="left">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600" alt="Food">
+    </div>
+    <div class="right">
+        <div class="card">
+            <div class="logo">Food<span>Verse</span></div>
+            <h2>Create <span>Account</span></h2>
+            <p class="subtitle">Join us and order delicious food</p>
+            <form action="callRegisterServlet" method="POST">
+                <div class="input-box"><label>Full Name</label><input type="text" name="name" placeholder="Enter your full name" required></div>
+                <div class="input-box"><label>Email Address</label><input type="email" name="email" placeholder="Enter your email" required></div>
+                <div class="input-box"><label>Password</label><input type="password" name="password" placeholder="Create a password" required></div>
+                <div class="input-box"><label>Address</label><input type="text" name="address" placeholder="Enter your address" required></div>
+                <div class="input-box">
+                    <label>Select Role</label>
+                    <select name="role" required>
+                        <option value="" selected disabled>Choose Role</option>
+                        <option value="Customer">Customer</option>
+                        <option value="deliveryAgent">Delivery Agent</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Create Account</button>
+            </form>
+            <div class="switch">Already have an account? <a href="Login.html">Login</a></div>
+        </div>
+    </div>
+</body>
+</html>

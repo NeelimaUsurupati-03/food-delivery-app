@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart UI</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #0f1115;
+    color: white;
+}
+
+/* MAIN CONTAINER */
+.cart-container {
+    width: 80%;
+    margin: 60px auto;
+}
+
+/* TITLE */
+h2 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.sub {
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+/* TABLE STYLE CART */
+.cart-box {
+    background: #1b1f2a;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* HEADER ROW */
+.row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    padding: 15px 10px;
+    border-bottom: 1px solid #333;
+    align-items: center;
+}
+
+.head {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* ITEM */
+.item-name {
+    font-weight: 500;
+}
+
+.price, .total {
+    color: #ff4d6d;
+}
+
+/* QTY BUTTONS */
+.qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty button {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+}
+
+/* REMOVE */
+.remove {
+    padding: 6px 12px;
+    border: 1px solid #ff4d6d;
+    background: transparent;
+    color: #ff4d6d;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* TOTAL SECTION */
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    align-items: center;
+}
+
+/* ADD MORE BUTTON (LEFT) */
+.add-btn {
+    padding: 10px 18px;
+    border: 1px solid #ff4d6d;
+    background: transparent;
+    color: #ff4d6d;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+/* RIGHT BUTTON */
+.pay-btn {
+    padding: 12px 25px;
+    background: #ff4d6d;
+    border: none;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="cart-container">
+
+    <h2>Your Cart</h2>
+    <div class="sub">Review your selected food items</div>
+
+    <div class="cart-box">
+
+        <!-- HEADER -->
+        <div class="row head">
+            <div>Item</div>
+            <div>Price</div>
+            <div>Total</div>
+            <div>Quantity</div>
+            <div>Action</div>
+        </div>
+
+        <!-- ITEM 1 -->
+        <div class="row">
+            <div class="item-name">Mutton Biryani</div>
+            <div class="price">₹340</div>
+            <div class="total">₹340</div>
+            <div class="qty">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+            <button class="remove">Remove</button>
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="row">
+            <div class="item-name">Chicken Pizza</div>
+            <div class="price">₹250</div>
+            <div class="total">₹500</div>
+            <div class="qty">
+                <button>-</button>
+                <span>2</span>
+                <button>+</button>
+            </div>
+            <button class="remove">Remove</button>
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="row">
+            <div class="item-name">Burger</div>
+            <div class="price">₹120</div>
+            <div class="total">₹120</div>
+            <div class="qty">
+                <button>-</button>
+                <span>1</span>
+                <button>+</button>
+            </div>
+            <button class="remove">Remove</button>
+        </div>
+
+        <!-- BOTTOM BUTTONS (LIKE IMAGE) -->
+        <div class="bottom">
+
+            <!-- LEFT BUTTON -->
+            <button class="add-btn">+ Add More Items</button>
+
+            <!-- RIGHT BUTTON -->
+            <button class="pay-btn">Proceed</button>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

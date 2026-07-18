@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodVerse Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+/* LEFT SIDE - IMAGE */
+.left {
+    flex: 1.1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: linear-gradient(135deg, #ff2d55 0%, #ff6b9d 100%);
+    overflow: hidden;
+}
+
+.left::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+}
+
+.left img {
+    width: 75%;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: float 4s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* RIGHT SIDE - LOGIN CARD */
+.right {
+    flex: 0.9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f8f8f8;
+    padding: 40px;
+}
+
+.card {
+    width: 360px; /* CHANGED: 420px -> 360px */
+    padding: 35px 32px; /* CHANGED: 45px 40px -> 35px 32px */
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    color: #282c3f;
+}
+
+.logo {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+.logo span { color: #ff2d55; }
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 28px;
+    font-weight: 700;
+    color: #282c3f;
+}
+.card h2 span { color: #ff2d55; }
+
+.subtitle {
+    text-align: center;
+    color: #686b78;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+.input-box {
+    margin-bottom: 18px;
+}
+
+.input-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3d4152;
+    margin-bottom: 8px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 10px;
+    border: 1.5px solid #e9e9eb;
+    background: #fff;
+    color: #282c3f;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-box input:focus {
+    border-color: #ff2d55;
+    box-shadow: 0 0 0 3px rgba(255,45,85,0.1);
+}
+
+.btn {
+    width: 100%;
+    padding: 15px;
+    background: #ff2d55;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+    box-shadow: 0 8px 20px rgba(255,45,85,0.3);
+}
+
+.btn:hover {
+    background: #e02145;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255,45,85,0.4);
+}
+
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #686b78;
+}
+
+.switch a {
+    color: #ff2d55;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.switch a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    body { flex-direction: column; }
+    .left { height: 35%; flex: none; }
+    .left img { width: 60%; }
+    .right { flex: 1; padding: 30px 20px; }
+    .card { width: 100%; max-width: 360px; padding: 35px 32px; } /* CHANGED HERE ALSO */
+}
+</style>
+</head>
+
+<body>
+
+<div class="left">
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600" alt="Food">
+</div>
+
+<div class="right">
+    <div class="card">
+        <div class="logo">Food<span>Verse</span></div>
+        <h2>Welcome <span>Back</span></h2>
+        <p class="subtitle">Sign in to order your favorite food</p>
+
+        <form action="callLoginServlet" method="POST">
+
+            <div class="input-box">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <button class="btn">Login</button>
+
+        </form>
+
+        <div class="switch">
+            Don't have an account?
+            <a href="Register.html">Sign Up</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
