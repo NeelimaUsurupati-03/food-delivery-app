@@ -38,7 +38,7 @@ src/main/
 
 ## 🔑 Demo Login
 - User: Register new account
-- Admin: admin / admin123 (if configured)
+- Admin: admin / admin
 
 ## 🔗 Links
 - GitHub: https://github.com/NeelimaUsurupati-03/food-delivery-app
